@@ -1,6 +1,6 @@
  # 🚀 My Learning Journey
 
-A public log of everything I learn: notes, practice, courses, and weekly progress.
+A public log of everything I learn: notes, practice, and courses.
 
 ## 📂 What's Inside
 
@@ -13,7 +13,6 @@ A public log of everything I learn: notes, practice, courses, and weekly progres
 | [Web-Development](./Web-Development) | HTML, CSS, JavaScript |
 | [Design-UI-UX](./Design-UI-UX) | UI/UX principles, wireframes, design practice |
 | [Courses-and-Certifications](./Courses-and-Certifications) | Completed courses and certificates |
-| [Weekly-Learning-Logs](./Weekly-Learning-Logs) | Week-by-week progress |
 
 ## 🎯 Goals
 
