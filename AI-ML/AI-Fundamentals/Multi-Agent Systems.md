@@ -39,37 +39,91 @@ These agents communicate with each other to complete the order efficiently.
 
 ## 2. Types of Multi-Agent Systems
 
-### 2.1 How do agents share information?
+### 2.1 How Do Agents Share Information?
 
-Agents can share information through communication mechanisms such as:
+Agents share information through communication and coordination mechanisms, such as:
 
-- Messages
-- Shared databases
+- Messages between agents
+- Shared databases or knowledge bases
 - APIs
-- Common knowledge repositories
+- Common communication protocols
+- Shared environments
 - Event-based communication
 
-Information sharing allows agents to understand the current state of a task and make better decisions.
+This allows agents to exchange their findings, coordinate actions, and make better decisions.
 
-### 2.2 How do agents collaborate?
+### 2.2 How Do Agents Collaborate?
 
-Agents collaborate by dividing tasks, communicating their results, coordinating actions, and combining their capabilities.
+Agents collaborate by dividing tasks, exchanging information, coordinating their actions, and working toward individual or common goals.
 
-For example, in travel planning:
+For example, in an e-commerce system, one agent can manage inventory while another handles delivery and another communicates with the customer.
+
+In travel planning:
 
 - One agent searches flights.
 - Another searches hotels.
 - Another plans activities.
 - A coordinator agent combines the results into one itinerary.
 
-### 2.3 Activity: Categorize Multi-Agent Systems based on how individual agents collaborate
+### 2.3 Types of Multi-Agent Systems
 
-Multi-agent systems can broadly be categorized based on their collaboration:
+#### Cooperative MAS
+
+In a Cooperative Multi-Agent System, agents work together toward a common goal.
+
+- Agents share information and resources.
+- They coordinate their actions.
+- Success depends on effective teamwork.
+
+**Example:** Multiple delivery agents coordinating to deliver all orders efficiently.
+
+#### Competitive MAS
+
+In a Competitive Multi-Agent System, agents have different or conflicting goals and compete with one another.
+
+- Agents may try to maximize their own benefit.
+- Each agent makes decisions based on its objectives.
+- Competition can occur while interacting in the same environment.
+
+**Example:** Multiple AI trading agents competing to maximize investment returns.
+
+#### Hierarchical MAS
+
+In a Hierarchical Multi-Agent System, agents operate at different levels of authority or responsibility.
+
+- Higher-level agents supervise or coordinate lower-level agents.
+- Tasks can be divided according to the hierarchy.
+- Decision-making may flow from higher levels to lower levels.
+
+**Example:** In a company, a manager agent can assign tasks to specialized employee agents.
+
+#### Heterogeneous MAS
+
+A Heterogeneous Multi-Agent System contains agents with different capabilities, roles, architectures, or objectives.
+
+- Each agent may have specialized skills.
+- Agents can perform different types of tasks.
+- Different agents work together to solve complex problems.
+
+**Example:** In an autonomous vehicle system, different agents may handle navigation, traffic detection, safety, and route planning.
+
+### 2.4 Quick Comparison
+
+| Type | Main idea | Example |
+|---|---|---|
+| Cooperative MAS | Agents work together | Delivery coordination |
+| Competitive MAS | Agents compete | Trading agents |
+| Hierarchical MAS | Agents work at different authority levels | Manager and worker agents |
+| Heterogeneous MAS | Agents have different capabilities | Autonomous vehicle system |
+
+### 2.5 Activity: Categorize Multi-Agent Systems Based on How Individual Agents Collaborate
+
+Multi-agent systems can also be categorized based on their collaboration and organization:
 
 - **Cooperative systems** → Agents work together toward a common goal.
 - **Competitive systems** → Agents have different or competing goals.
 - **Hybrid systems** → Some agents cooperate while others may compete.
-- **Hierarchical systems** → A coordinator/supervisor agent manages other agents.
+- **Hierarchical systems** → A coordinator or supervisor agent manages other agents.
 - **Decentralized systems** → Agents make decisions independently and coordinate without a central controller.
 
 ## 3. Applications of Multi-Agent Systems
