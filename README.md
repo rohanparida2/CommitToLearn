@@ -12,6 +12,7 @@ A public log of everything I learn: notes, practice, and courses.
 | [DSA](./DSA) | Daily problem practice |
 | [Web-Development](./Web-Development) | HTML, CSS, JavaScript |
 | [Design-UI-UX](./Design-UI-UX) | UI/UX principles, wireframes, design practice |
+| [Data-Science-Analytics](./Data-Science-Analytics) | Statistics, pandas, data cleaning, visualization |
 | [Courses-and-Certifications](./Courses-and-Certifications) | Completed courses and certificates |
 
 ## 🎯 Goals
