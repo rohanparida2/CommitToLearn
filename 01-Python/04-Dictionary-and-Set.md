@@ -1,247 +1,196 @@
 # PART 1: SETS
 
-
-# 1.1 Introduction
-# A set is an unordered, unindexed collection of unique items.
-# It is useful for union, intersection and difference.
-# Syntax: my_set = {element1, element2, element3}
-
+# Introduction
+print("A set is an unordered, unindexed collection of unique items.")
+print("Duplicate values are stored only once.")
+print("Syntax: my_set = {element1, element2, element3}")
 nums = {1, 2, 3, 4}
 mixed = {"hello", 1, 2, "World"}
-
 num_set = {1, 2, 2, 2}
-print(num_set)    # {1, 2}  (repeated elements are stored once)
+print(num_set)
 
+# Empty Set
+print("Use set() for an empty set. {} creates an empty dictionary.")
+print(type({}))
+print(type(set()))
 
-# 1.2 Empty Set
-# Use set(), because {} creates an empty dictionary.
+# Allowed Values
+print("Sets can hold hashable values: str, int, float, tuple.")
+print("Adding a list gives TypeError: unhashable type: 'list'")
 
-empty_dict = {}
-print(type(empty_dict))    # <class 'dict'>
-
-empty_set = set()
-print(type(empty_set))     # <class 'set'>
-
-
-# 1.3 Allowed Values
-# A set can hold hashable values such as str, int, float and tuple.
-# A list is mutable, so adding it gives:
-# TypeError: unhashable type: 'list'
-
-
-# 1.4 Set Operations
+# Set Operations
+print("union (|): all elements from both sets")
+print("intersection (&): common elements")
+print("difference (-): elements only in the first set")
+print("symmetric_difference (^): elements not common to both")
 set1 = {1, 2, 3, 4}
 set2 = {4, 5, 6, 7}
+print(set1.union(set2))
+print(set1.intersection(set2))
+print(set1.difference(set2))
+print(set1.symmetric_difference(set2))
 
-# Union: all elements from both sets
-print(set1.union(set2))    # {1, 2, 3, 4, 5, 6, 7}
-
-# Intersection: common elements
-print(set1.intersection(set2))    # {4}
-
-# Difference: in set1 but not in set2
-print(set1.difference(set2))    # {1, 2, 3}
-
-# Symmetric difference: in either set, but not both
-print(set1.symmetric_difference(set2))    # {1, 2, 3, 5, 6, 7}
-
-# Short forms: set1 | set2, set1 & set2, set1 - set2, set1 ^ set2
-
-
-# 1.5 Set Methods
+# Set Methods
+print("add(): adds an element")
+print("remove(): removes an element, error if missing")
+print("discard(): removes an element, no error if missing")
+print("pop(): removes a random element")
+print("clear(): removes all elements")
 fruits = {"apple", "cherry", "banana"}
+fruits.add("lemon")
+fruits.remove("banana")
+fruits.discard("banana")
+print(fruits)
+fruits.pop()
+fruits.clear()
 
-fruits.add("lemon")        # adds an element
-fruits.remove("banana")    # removes it, error if missing
-print(fruits)              # {'apple', 'cherry', 'lemon'}
-
-fruits.discard("banana")   # no error if missing
-fruits.pop()               # removes a random element
-fruits.clear()             # removes all elements
-
-
-# 1.6 Practice Questions
-
-# Q1. One classroom is needed per subject. How many classrooms?
+# Set Practice Questions
+print("Q1. One classroom per subject. How many are needed?")
 subjects = {
     "python", "java", "c++", "python", "python",
     "javascript", "java", "java", "c++", "c"
 }
-print(len(subjects))    # 5
+print(len(subjects))
 
-# Q2. Store 9 and 9.0 as separate values in a set.
-print({9, 9.0})      # {9}  (treated as the same value)
-print({9, "9.0"})    # {9, '9.0'}
-print({"9", 9.0})    # {'9', 9.0}
-
-values = {("float", 9.0), ("int", 9)}
-print(values)        # {('float', 9.0), ('int', 9)}
-
+print("Q2. Store 9 and 9.0 as separate values.")
+print({9, 9.0})
+print({9, "9.0"})
+print({"9", 9.0})
+print({("float", 9.0), ("int", 9)})
 
 
 # PART 2: DICTIONARIES
 
+# Introduction
+print("A dictionary stores data in key: value pairs.")
+print("It is mutable and keeps insertion order (Python 3.7+).")
+print("It does not allow duplicate keys.")
+print("Keys can be str, int, float, bool or tuple.")
 
-# 2.1 Introduction
-# A dictionary stores data in key: value pairs.
-# It is mutable, keeps insertion order (Python 3.7+)
-# and does not allow duplicate keys.
-# Real-life dictionary: word (key) and meaning (value)
-
-
-# 2.2 Creating a Dictionary
-# Use curly braces {} or the dict() function.
-
+# Creating and Accessing
+print("get() does not give an error for a missing key.")
 food = {
     "Bengaluru": "Bisi Bele Bath",
     "Mysore": "Mysore Pak",
     "Mangalore": "Neer Dosa"
 }
+print(food["Mysore"])
+print(food.get("Mangalore"))
+print(food.get("Shivamogga", "Not found"))
 
-
-# 2.3 Accessing Elements
-print(food["Mysore"])           # Mysore Pak
-print(food.get("Mangalore"))    # Neer Dosa
-
-# get() does not give an error for a missing key
-print(food.get("Shivamogga", "Not found"))    # Not found
-
-
-# 2.4 Adding and Updating
-food["Shivamogga"] = "Kadubu"        # add
-food["Bengaluru"] = "Ragi Mudde"     # update
+# Adding and Updating
+food["Shivamogga"] = "Kadubu"
+food["Bengaluru"] = "Ragi Mudde"
 print(food)
 
+# Removing Elements
+print("pop(): removes a key and returns its value")
+print("del: removes a key")
+print("clear(): empties the dictionary")
+print(food.pop("Mysore"))
+del food["Mangalore"]
+food.clear()
 
-# 2.5 Removing Elements
-print(food.pop("Mysore"))    # Mysore Pak
-del food["Mangalore"]        # removes the key
-food.clear()                 # empties the dictionary
-
-
-# 2.6 Dictionary Methods
+# Dictionary Methods
+print("keys(): all keys")
+print("values(): all values")
+print("items(): key-value pairs as tuples")
+print("update(): updates the dictionary")
 student = {
     "Name": "Rohan",
     "Age": 20,
     "Subjects": ["Python", "C", "Java"],
     "Topics": ("Dict", "Set")
 }
-
-print(student.keys())      # all keys
-print(student.values())    # all values
-print(student.items())     # key-value pairs as tuples
-
+print(student.keys())
+print(student.values())
+print(student.items())
 student.update({"Age": 21})
-print(student["Age"])      # 21
+print(student)
 
-# print(student["Surname"])    # KeyError: 'Surname'
-
-
-# 2.7 Types of Keys
-# Keys must be hashable: str, int, float, bool or tuple.
-# Strings are the most common. {12.99: 94.4} is also valid.
-
-
-# 2.8 Nested Dictionaries
+# Nested Dictionaries
 report = {
     "name": "Rahul Kumar",
     "subjects": {"phy": 97, "chem": 98, "math": 95}
 }
+print(report["subjects"])
+print(report["subjects"]["chem"])
 
-print(report["subjects"])            # {'phy': 97, 'chem': 98, 'math': 95}
-print(report["subjects"]["chem"])    # 98
-
-
-# 2.9 Looping through a Dictionary
+# Looping
 student_marks = {"Anand": 85, "Geetha": 90, "Kangana": 78}
-
-for name in student_marks:              # keys
+for name in student_marks:
     print(name)
-
-for mark in student_marks.values():     # values
+for mark in student_marks.values():
     print(mark)
-
-for name, mark in student_marks.items():    # both
+for name, mark in student_marks.items():
     print(f"{name} scored {mark} marks")
 
-
-# 2.10 Dictionary Comprehension
-# Syntax: {key: value for item in iterable if condition}
-
+# Dictionary Comprehension
+print("Syntax: {key: value for item in iterable if condition}")
 squares = {n: n ** 2 for n in [1, 2, 3, 4, 5]}
-print(squares)    # {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+print(squares)
 
 names = ["Anand", "Geetha", "Kumar"]
 lengths = {name: len(name) for name in names}
-print(lengths)    # {'Anand': 5, 'Geetha': 6, 'Kumar': 5}
+print(lengths)
 
-# Cities with population above 10 lakhs
 population = {"Bengaluru": 84, "Mysuru": 11, "Hubballi": 9, "Mangaluru": 5}
 large = {city: p for city, p in population.items() if p > 10}
-print(large)      # {'Bengaluru': 84, 'Mysuru': 11}
+print(large)
 
-
-# 2.11 Practice Questions
-
-# Q1. Store word meanings.
+# Dictionary Practice Questions
+print("Q1. Store word meanings.")
 words = {
     "cat": "a small animal",
     "table": ["a piece of furniture", "list of facts & figures"]
 }
 print(words)
 
-# Q2. Create a dictionary of family birthdays.
+print("Q2. Store family birthdays, then add a member.")
 birthdays = {
     "Myself": {"Name": "Rohan", "DOB": "04-09-2005"},
     "Father": {"Name": "Rabin", "DOB": "06-06-1978"},
     "Mother": {"Name": "Sumitra", "DOB": "09-11-1980"},
     "Sister": {"Name": "Reet", "DOB": "15-08-2011"}
 }
-print(birthdays["Mother"]["DOB"])    # 09-11-1980
-
+print(birthdays["Mother"]["DOB"])
 birthdays["Grandfather"] = {"Name": "Vishwanath", "DOB": "05-06-1955"}
 print(birthdays)
 
-# Q3. Enter marks of 3 subjects and store them.
+print("Q3. Enter marks of 3 subjects.")
 marks = {}
-marks["phy"] = int(input("Enter phy: "))
-marks["math"] = int(input("Enter math: "))
-marks["chem"] = int(input("Enter chem: "))
+for subject in ["phy", "math", "chem"]:
+    marks[subject] = int(input(f"Enter {subject}: "))
 print(marks)
 
-# Q4. Find the total price of 5 items.
+print("Q4. Total price of 5 items.")
 items = {"Apple": 100, "Banana": 40, "Bread": 60, "Eggs": 80, "Milk": 30}
 total = 0
 for price in items.values():
     total += price
-print(total)    # 310
+print(total)
 
-# Q5. Print the details of 3 students.
+print("Q5. Print the details of 3 students.")
 students = [
     {"name": "Ravi", "age": 18, "marks": 85},
     {"name": "Anita", "age": 19, "marks": 92},
     {"name": "Kiran", "age": 18, "marks": 78}
 ]
 for s in students:
-    print("Name:", s["name"])
-    print("Age:", s["age"])
-    print("Marks:", s["marks"])
-    print()
-
+    print(s["name"], s["age"], s["marks"])
 
 
 # PART 3: DIFFERENCE TABLE
-
-# Feature    | List           | Tuple       | Dictionary      | Set
-# Ordering   | Ordered        | Ordered     | Ordered (3.7+)  | Unordered
-# Mutability | Mutable        | Immutable   | Mutable         | Mutable
-# Duplicates | Allowed        | Allowed     | No dup. keys    | Not allowed
-# Indexing   | Yes            | Yes         | No              | No
-# Access     | list[0]        | tuple[0]    | dict["key"]     | Loop / in
-# Add        | append, insert | Not allowed | dict[key]=value | add
-# Update     | list[0]=50     | Not allowed | dict[key]=value | Remove + add
-# Delete     | remove, pop,   | Not allowed | pop, del,       | remove, discard,
-#            | clear          |             | clear           | pop, clear
-# Sorting    | sort, sorted   | sorted      | sorted          | sorted
-# Operations | +, *           | +, *        | |, |= (3.9+)    | |, &, -, ^
-# in test    | Allowed        | Allowed     | Allowed (keys)  | Allowed
+print("Feature    | List           | Tuple       | Dictionary      | Set")
+print("Ordering   | Ordered        | Ordered     | Ordered (3.7+)  | Unordered")
+print("Mutability | Mutable        | Immutable   | Mutable         | Mutable")
+print("Duplicates | Allowed        | Allowed     | No dup. keys    | Not allowed")
+print("Indexing   | Yes            | Yes         | No              | No")
+print('Access     | list[0]        | tuple[0]    | dict["key"]     | Loop / in')
+print("Add        | append, insert | Not allowed | dict[key]=value | add")
+print("Update     | list[0]=50     | Not allowed | dict[key]=value | Remove + add")
+print("Delete     | remove, pop,   | Not allowed | pop, del,       | remove, discard,")
+print("           | clear          |             | clear           | pop, clear")
+print("Sorting    | sort, sorted   | sorted      | sorted          | sorted")
+print("Operations | +, *           | +, *        | |, |= (3.9+)    | |, &, -, ^")
+print("in test    | Allowed        | Allowed     | Allowed (keys)  | Allowed")
