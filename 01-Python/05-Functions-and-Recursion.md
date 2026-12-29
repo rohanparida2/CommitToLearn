@@ -1,356 +1,357 @@
-# Ch-6 : Functions and Recursion
-"""
-A function is a reusable block of code that performs a specific
-task when called. Functions are useful to organize code, make it
-reusable, and reduce redundancy.
-"""
+# Functions and Recursion
 
-# Defining a function
-"""
-Syntax:
-    def function_name(parameters):
-        Block of code
-"""
+A **function** is a reusable block of code that performs a specific task when called. Functions organize code, make it reusable and reduce redundancy.
 
-def greet():
-    print("Hello! Welcome to the python course.")
+## 1. Defining a Function
 
-greet()
+```python
+# Syntax
+def function_name(parameters):
+    # block of code
+    pass
+```
 
+```python
+def greet():                      # function definition
+    print("Hello! Welcome to the Python course.")
 
-# Function Parameters
-"""
+greet()                           # function call
+```
+
+## 2. Function Parameters
+
 Parameters are variables used to pass data into a function.
-"""
 
+```python
 def greet_user(name):
-    print(f"Hello, {name}! Welcome to the python course.")
+    print(f"Hello, {name}! Welcome to the Python course.")
 
 greet_user("Anand")
+```
 
+## 3. Returning Values
 
-# Returning Values from a Function
-"""
-A function can return a value using the return keyword, which
-allows the output of the function to be reused elsewhere.
-Here a, b are parameters and 10, 20 are arguments.
-"""
+The `return` keyword sends a value back so it can be reused elsewhere.
 
-def add_numbers(a, b):
+```python
+def add_numbers(a, b):            # a, b are parameters
     return a + b
 
-result = add_numbers(10, 20)
-print("The sum is:", result)
+result = add_numbers(10, 20)      # 10, 20 are arguments
+print("The sum is:", result)      # The sum is: 30
+```
 
+**Q. Find the average of 3 numbers.**
 
-# Q. Average of 3 numbers using functions
+```python
 def calc_avg(a, b, c):
-    sum = a + b + c
-    avg = sum / 3
+    total = a + b + c
+    avg = total / 3
     print(avg)
     return avg
 
-calc_avg(98, 92, 93)
-calc_avg(79, 17, 26)
-calc_avg(32, 44, 58)
+calc_avg(98, 92, 93)    # 94.33...
+calc_avg(79, 17, 26)    # 40.66...
+calc_avg(32, 44, 58)    # 44.66...
+```
 
+## 4. Default Parameter Values
 
-# Default Parameter Values
-"""
-You can define a default value for a parameter, which is used if
-no argument is passed when the function is called.
-"""
+A default value is used when no argument is passed.
 
+```python
 def greet(name="Student"):
     print(f"Hello, {name}! Welcome to the Python course.")
 
-greet()
-greet("Geetha")
+greet()            # uses the default "Student"
+greet("Geetha")    # uses the passed value
+```
 
+## 5. Local and Global Variables
 
-# Local and Global Variables
-"""
-- Local variables are defined inside a function and are only
-  accessible within that function.
-- Global variables are defined outside all functions and are
-  accessible from anywhere in the code.
-"""
+- **Local variables** are defined inside a function and accessible only within it.
+- **Global variables** are defined outside all functions and accessible anywhere in the code.
 
+```python
 name = "Global Name"
+
 def greet():
     name = "Local Name"
     print(name)
 
-greet()
-print(name)
+greet()        # Local Name
+print(name)    # Global Name
+```
 
+## 6. Arguments and Their Types
 
-# Arguments and its types
-"""
-Arguments are the values we pass inside the parentheses of a
-function call.
-"""
+Arguments are the values passed inside the parentheses of a function call.
 
-# 1. Keyword Arguments
+### Keyword Arguments
+
+```python
 def display_info(name, age):
     print(f"Name: {name}, Age: {age}")
 
-display_info(age=25, name="kishore")
+display_info(age=25, name="Kishore")    # Name: Kishore, Age: 25
+```
 
-# 2. Variable-length Arguments
-"""
-You can use *args and **kwargs to accept a variable number of
-arguments in a function.
-"""
+### Variable-length Arguments
 
-# Using *args
+`*args` and `**kwargs` accept a variable number of arguments.
+
+```python
 def total_sum(*numbers):
     result = 0
     for num in numbers:
         result += num
     return result
 
-print(total_sum(1, 2, 3, 4))
+print(total_sum(1, 2, 3, 4))    # 10
+```
 
-# Using **kwargs
+```python
 def student(**details):
     for key, value in details.items():
         print(f"{key}: {value}")
 
 student(name="Anand", age=22, course="Python")
+```
 
+## 7. Practice Questions
 
-# Practice Questions
-"""
-Q. WAP to find the product of 2 numbers using functions.
-"""
+### Product of two numbers
 
-# Method 1
+**Method 1: both parameters have defaults**
+
+```python
 def cal_prod(a=4, b=2):
     print(a * b)
     return a * b
 
-cal_prod()
-"""
-No need to give arguments if they're already assigned to parameters.
-"""
+cal_prod()     # 8
+```
 
-# Method 2
+**Method 2: one default, at the end**
+
+```python
 def cal_prod(a, b=2):
     print(a * b)
     return a * b
 
-cal_prod(1)
+cal_prod(1)    # 2, a gets 1
+```
 
-"""
-But this gives an error:
-    def cal_prod(a=2, b):
-        print(a * b)
-        return a * b
-    cal_prod(1)
-Error: non-default argument follows default argument
-"""
+**This gives an error**, because a non-default parameter follows a default one:
 
-# Method 3
+```python
+def cal_prod(a=2, b):    # SyntaxError
+    return a * b
+```
+
+**Method 3: order changed**
+
+```python
 def cal_prod(b, a=2):
     print(a * b)
     return a * b
 
-cal_prod(1)
+cal_prod(1)    # 2, b gets 1
+```
 
+### Length of a list
 
-# Q. Length of a list
+```python
 cities = ["delhi", "gurgaon", "noida", "pune", "mumbai", "chennai"]
 heroes = ["thor", "iron man", "captain america", "shaktiman"]
 
-def print_len(list):
-    print(len(list))
+def print_len(items):
+    print(len(items))
 
-print_len(cities)
-print_len(heroes)
+print_len(cities)    # 6
+print_len(heroes)    # 4
+```
 
+### List elements in a single line
 
-# Q. Print list elements in a single line
-def print_list(list):
-    for item in list:
+```python
+def print_list(items):
+    for item in items:
         print(item, end=" ")
     print()
 
 print_list(cities)
 print_list(heroes)
+```
 
+### Factorial of n
 
-# Q. Factorial of n
-# Normal method
+```python
+# Without a function
 n = 5
 fact = 1
 for i in range(1, n + 1):
     fact *= i
-print(fact)
+print(fact)    # 120
 
-# Using function
+# With a function
 def cal_fact(n):
     fact = 1
     for i in range(1, n + 1):
         fact *= i
     print(fact)
 
-cal_fact(5)
+cal_fact(5)    # 120
+```
 
+### Convert USD to INR
 
-# Q. Convert USD to INR
-"""
-1 USD = 88.10 INR
-2 USD = 176.2 INR
-"""
+Rate used: 1 USD = 88.10 INR
 
+```python
 def converter(usd_val):
     inr_val = usd_val * 88.10
     print(usd_val, "USD =", inr_val, "INR")
 
 converter(1)
 converter(75)
+```
 
+### Odd or even
 
-# Q. Odd or Even
+```python
 def odd_or_even(number):
     if number % 2 == 0:
         print("EVEN")
     else:
         print("ODD")
 
-odd_or_even(5)
-odd_or_even(10)
+odd_or_even(5)     # ODD
+odd_or_even(10)    # EVEN
+```
 
+### Largest of two numbers
 
-# Q. Largest of two numbers
+```python
 def largest_of_two(a, b):
     if a > b:
         return a
     else:
         return b
 
-print(largest_of_two(10, 20))
+print(largest_of_two(10, 20))    # 20
+```
 
+## 8. Built-in vs User-defined Functions
 
-# Built-in vs User-defined Functions
-"""
-Built-in functions:
-- Already provided by Python
-- No need to define them
-- Limited to what Python gives
-- Eg: print(), len(), type(), range(), max(), min(),
-  sum(), abs(), round(), sorted(), input(), etc.
+| Built-in functions | User-defined functions |
+|---|---|
+| Already provided by Python | Written by the programmer |
+| No need to define them | Must be defined before use |
+| Limited to what Python gives | Fully customizable |
+| `print()`, `len()`, `type()`, `range()`, `max()`, `min()`, `sum()`, `abs()`, `round()`, `sorted()`, `input()` | `def greet(): ...` |
 
-User-defined functions:
-- Written by the programmer
-- Must be defined before use
-- Fully customizable
-- Eg: def greet(): ...
-"""
+## 9. Lambda Functions
 
+A lambda is a small anonymous function that can take any number of arguments but has only one expression.
 
-# Lambda Functions
-"""
-A lambda function is a small anonymous function that can take any
-number of arguments but has only one expression.
-Syntax: lambda arguments: expression
-"""
+**Syntax:** `lambda arguments: expression`
 
+```python
 double = lambda x: x * 2
-print(double(5))
+print(double(5))    # 10
+```
 
+## 10. Recursion
 
-# Recursion
-"""
-Recursion occurs when a function calls itself. It's used to solve
-problems that can be broken down into smaller, similar problems.
-"""
+Recursion occurs when a function calls itself. It solves problems that can be broken into smaller, similar problems.
 
-# Print n to 1 backwards
+### Print n to 1
+
+```python
 def show(n):
-    if (n == 0):
+    if n == 0:          # base case: recursion stops here
         return
     print(n)
     show(n - 1)
 
-show(5)
-"""
-n == 0 is the base case (recursion stops here).
-"""
+show(5)    # 5 4 3 2 1, one per line
+```
 
-# Return n!
-"""
-0! = 1
-1! = 1
-n! = n x (n-1)!
-3! = 3 x 2!
-So, fact(n) = n * fact(n-1)
-"""
+### Factorial using recursion
 
+- 0! = 1 and 1! = 1
+- n! = n × (n-1)!, for example 3! = 3 × 2!
+
+```python
 def fact(n):
-    if (n == 0 or n == 1):
+    if n == 0 or n == 1:
         return 1
     else:
         return n * fact(n - 1)
 
-print(fact(6))
+print(fact(6))    # 720
+```
 
+### Sum of first n natural numbers
 
-# Q. Recursive sum of first n natural numbers
+```python
 def calc_sum(n):
-    if (n == 0):
+    if n == 0:
         return 0
     return calc_sum(n - 1) + n
 
-sum = calc_sum(5)
-print(sum)
+print(calc_sum(5))    # 15
+```
 
+### Print all elements of a list
 
-# Q. Recursively print all elements in a list
-"""
-Hint: use list and index as parameters.
-"""
+Hint: use the list and an index as parameters.
 
-def print_list(list, idx=0):
-    if (idx == len(list)):
+```python
+def print_list(items, idx=0):
+    if idx == len(items):
         return
-    print(list[idx])
-    print_list(list, idx + 1)
+    print(items[idx])
+    print_list(items, idx + 1)
 
 fruits = ["mango", "litchi", "apple", "banana"]
 print_list(fruits)
+```
 
+## 11. Nested Functions
 
-# Nested Functions
-"""
-A nested function is a function defined inside another function.
-The inner function is only accessible within the outer function,
-allowing for more modular and controlled code execution.
-"""
+A nested function is defined inside another function. It is accessible only within the outer function, which makes code more modular and controlled.
 
+```python
 def outer_function(name):
     def inner_function():
         print(f"Hello, {name}!")
     inner_function()
 
-outer_function("Anand")
+outer_function("Anand")    # Hello, Anand!
+```
 
+### Sum and product using nested functions
 
-# Q. Sum and product using nested functions
+```python
 def calculator(x, y):
     def add():
         return x + y
+
     def multiply():
         return x * y
+
     return add(), multiply()
 
 sum_result, product_result = calculator(5, 3)
-print("Sum:", sum_result)
-print("Product:", product_result)
+print("Sum:", sum_result)            # 8
+print("Product:", product_result)    # 15
+```
 
+### Power function generator
 
-# Q. Power Function Generator
+```python
 def power_function(base):
     def exponent(power):
         return base ** power
@@ -358,5 +359,6 @@ def power_function(base):
 
 power_of_two = power_function(2)
 power_of_three = power_function(3)
-print("2^5 =", power_of_two(5))
-print("3^4 =", power_of_three(4))
+print("2^5 =", power_of_two(5))      # 32
+print("3^4 =", power_of_three(4))    # 81
+```
